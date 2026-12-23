@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Your Way at HTU</title>
+<meta name="claude:search" content="A mobile student guide for new students at Al Hussein Technical University, made as a Leadership Camp student project. Students tap six tiles to find campus places, student services, clubs, events, opportunities and tips from senior students, or search the guide. Red and white app-style screens with square cards, like a university orientation app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:light-dark(#ffffff,#161616);--card:light-dark(#f5f5f5,#242424);--ink:light-dark(#1a1a1a,#f2f2f2);--mute:light-dark(#555555,#b8b8b8);--line:light-dark(#e4e4e4,#333333);--red:#d7212d;--soft:light-dark(#fbe3e5,#3a1a1d);--redtx:light-dark(#a3121d,#ff8a92)}
+:root[data-theme]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lato,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input{font:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.tbc{display:inline-block;background:light-dark(#fff4d6,#3b3000);border:1px dashed light-dark(#a86f00,#d9a400);color:light-dark(#6b4700,#ffd75e);padding:1px 7px;font-size:13px;font-weight:700;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.top{background:var(--red);color:#fff;padding:28px 20px 22px;position:relative}
+.top h1{margin:0;font-size:32px;line-height:1.1;font-weight:900}
+.top p{margin:6px 0 0;font-size:16px}
+.eyebrow{font-size:13px;font-weight:700;margin:0 0 6px!important}
+.dots{position:absolute;top:28px;right:20px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#fff;text-decoration:none;font-size:15px;background:none;border:0;padding:0;cursor:pointer}
+.search{margin-top:16px;display:flex;align-items:center;gap:10px;background:#fff;padding:0 14px;height:50px;color:#555}
+.search input{border:0;outline:0;width:100%;font-size:16px;background:transparent;color:#1a1a1a}
+.search:focus-within{outline:3px solid #1a1a1a}
+</style>
+<header class="top" id="top">
+  <svg class="dots" aria-hidden="true" width="44" height="28" viewBox="0 0 44 28"><rect width="6" height="6" fill="#fff"/><rect x="12" width="6" height="6" fill="#fff" opacity=".6"/><rect x="24" width="6" height="6" fill="#fff"/><rect x="6" y="11" width="6" height="6" fill="#fff" opacity=".6"/><rect x="18" y="11" width="6" height="6" fill="#fff"/><rect x="36" y="11" width="6" height="6" fill="#fff" opacity=".6"/><rect y="22" width="6" height="6" fill="#fff" opacity=".6"/><rect x="30" y="22" width="6" height="6" fill="#fff"/></svg>
+  <p class="eyebrow">HTU Student Guide</p>
+  <h1>Welcome to HTU</h1>
+  <p>Everything you need in your first weeks, in one place.</p>
+  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search: library, registration, clubs…" aria-label="Search the guide" autocomplete="off"></label>
+</header>
+
+<style>
+main{flex:1;padding:18px 20px 24px;display:flex;flex-direction:column;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--card);border:2px solid var(--card);padding:16px;text-decoration:none;min-height:124px}
+.tile:hover{border-color:var(--red)}
+.ic{width:40px;height:40px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.ic svg{stroke:var(--red)}
+.go{position:absolute;top:14px;right:14px;width:28px;height:28px;border:2px solid var(--red);background:var(--bg);display:flex;align-items:center;justify-content:center}
+.tile b{font-size:17px}.tile span.s{font-size:14px;color:var(--mute);line-height:1.35}
+.help{display:flex;align-items:center;gap:14px;border:2px solid var(--line);padding:14px 16px}
+.help .ph{width:40px;height:40px;flex:none;background:var(--red);display:flex;align-items:center;justify-content:center}
+.help small{display:block;color:var(--mute);font-size:14px}
+</style>
+<main id="view">
+  <nav class="grid" aria-label="Guide sections">
+    <a class="tile" href="#explore"><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><b>Explore HTU</b><span class="s">Map, buildings, offices</span></a>
+    <a class="tile" href="#services"><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><b>Student Services</b><span class="s">Registration, IT, help</span></a>
+    <a class="tile" href="#involved"><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5.5"/></svg></span><b>Get Involved</b><span class="s">Clubs and teams</span></a>
+    <a class="tile" href="#events"><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Events</b><span class="s">What's on this month</span></a>
+    <a class="tile" href="#opportunities"><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13"/><path d="M9 7V4h6v3M3 13h18"/></svg></span><b>Opportunities</b><span class="s">Volunteering, training</span></a>
+    <a class="tile" href="#tips"><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></span><b>Student Tips</b><span class="s">Advice from seniors</span></a>
+  </nav>
+  <div class="help"><span class="ph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><b>Need help now?</b><small>Call HTU: +962 6 580 8787</small></div></div>
+</main>
+
+<style>
+.card{background:var(--card);padding:14px 16px;display:flex;flex-direction:column;gap:5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card b{font-size:16px}.card p{margin:0;font-size:15px;color:var(--mute);line-height:1.45}
+.kick{font-size:13px;font-weight:700;color:var(--redtx)}
+h2{font-size:17px;margin:8px 0 0}
+.list{background:var(--card)}.list .row{padding:12px 16px;border-bottom:1px solid var(--line)}.list .row:last-child{border:0}
+.map{height:180px;border:2px dashed var(--mute);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--mute);font-size:14px}
+.steps{list-style:none;margin:0;padding:14px 16px;background:var(--card);display:flex;flex-direction:column;gap:14px;counter-reset:s}
+.steps li{display:flex;gap:12px;font-size:15px;counter-increment:s}.steps li::before{content:counter(s);width:28px;height:28px;flex:none;background:var(--soft);color:var(--redtx);font-weight:700;display:flex;align-items:center;justify-content:center}
+.card.ev{flex-direction:row;gap:14px}.ev .tbc{align-self:flex-start}.date{width:54px;flex:none;background:var(--soft);color:var(--redtx);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:12px;padding:8px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{height:40px;padding:0 16px;border:1.5px solid var(--mute);background:var(--bg);color:var(--ink);cursor:pointer}.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+blockquote{margin:0;font-size:16px;line-height:1.5}
+.box{background:var(--red);color:#fff;padding:16px;display:flex;flex-direction:column;gap:10px}
+.box .two{display:flex;gap:8px}.box button{flex:1;height:46px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;cursor:pointer}.box button.w{background:#fff;color:var(--red)}
+.note{font-size:13px;color:var(--mute);margin:0}
+.res a{display:block;text-decoration:none}
+</style>
+
+<style>
+footer{background:#333;color:#fff;padding:14px 20px;font-size:13px;text-align:center}
+</style>
+<footer>Student project prototype by HTU Leadership Camp students. Not an official HTU app.<br>Yellow boxes are details we are still confirming.</footer>
+</div>
+
+<script>
+{
+const T = s => `<span class="tbc">${s}</span>`;
+const B = T('Building __');
+const S = {
+ explore:{t:'Explore HTU',d:'Find buildings, facilities and important offices.',h:()=>`
+  <div class="map">Campus map coming soon</div>
+  <div class="card"><span class="kick">Where is HTU?</span><b>King Hussein Business Park, Building 17</b><p>King Abdullah II St., Amman. HTU's campus has 6 buildings.</p></div>
+  <h2>Places students look for most</h2>
+  <div class="list">${['Dr. Omar Abdulhadi Auditorium','Deanship of Student Affairs','Admission & Registration','Library / study area','Cafeteria','Prayer rooms'].map(n=>`<div class="row"><span>${n}</span>${B}</div>`).join('')}</div>
+  <h2>Schools</h2>
+  <div class="grid">${['Engineering Technology','Computing & Informatics','Built Environment Engineering','Social & Basic Sciences'].map(n=>`<div class="card"><b style="font-size:15px">${n}</b>${B}</div>`).join('')}</div>`},
+ services:{t:'Student Services',d:'Who to go to, and for what.',h:()=>`
+  ${[['Admission & Registration','Adding or dropping courses, your schedule, transcripts and student ID.'],
+     ['IT support','Student email, Wi-Fi, passwords and access to university systems.'],
+     ['Student Services Section','Part of the Deanship of Student Affairs. General help and questions about student life.'],
+     ['Finance & fees','Tuition payments. Fees are listed on the HTU website under Admission.'],
+     ['Digital Learning Center','Help with online learning tools used in your courses.']].map(([n,p])=>`<div class="card"><div class="row"><b>${n}</b>${B}</div><p>${p}</p></div>`).join('')}
+  <div class="box"><b>Contact HTU</b><span>Phone: +962 6 580 8787</span><span>Email: info@htu.edu.jo</span><span>Office hours: ${T('Sun–Thu __:__–__:__')}</span></div>`},
+ involved:{t:'Get Involved',d:'Clubs, teams and student initiatives.',h:()=>`
+  <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${['Clubs & initiatives','Volunteering & cultural teams','Sports teams'].map(n=>`<div class="card" style="text-align:center;align-items:center"><b style="font-size:20px;color:var(--redtx)">__</b><p style="font-size:13px">${n}</p></div>`).join('')}</div>
+  <h2>How to join a club in 3 steps</h2>
+  <ol class="steps"><li>Browse the clubs below and pick one or two that interest you.</li><li>Contact the club, or the Student Clubs Supervisor at the Deanship of Student Affairs.</li><li>Go to the club's first meeting of the semester and say hello.</li></ol>
+  <h2>Clubs</h2>
+  <div class="list">${[1,2,3].map(()=>`<div class="row"><span>Club name</span>${T('Instagram / contact')}</div>`).join('')}</div>
+  <p class="note">Club list to be confirmed with club representatives and the Deanship of Student Affairs.</p>`},
+ events:{t:'Events & Activities',d:'Competitions, workshops and campus events.',h:()=>`
+  <div class="chips" role="group" aria-label="Filter events">${['All','Competitions','Workshops','Campus'].map(c=>`<button data-f="${c}" aria-pressed="${c===evf}">${c}</button>`).join('')}</div>
+  ${EV.filter(e=>evf==='All'||e.c===evf).map(e=>`<div class="card ev"><div class="date"><span>MON</span><span style="font-size:18px">__</span></div><div style="display:flex;flex-direction:column;gap:4px"><b>${e.n}</b><p>${e.p}</p>${T('Date & place')}</div></div>`).join('')}
+  <p class="note">These are events HTU has held before. Dates are updated every semester.</p>`},
+ opportunities:{t:'Opportunities',d:'Grow your skills beyond the classroom.',h:()=>`
+  ${[['Training','Apprenticeship & on-the-job training','Work experience with companies as part of your degree. Ask your school how and when to apply.'],
+     ['Volunteering','Volunteering & Talented Students Care','Volunteer with the community through the Deanship of Student Affairs.'],
+     ['Start something','Center for Innovation & Entrepreneurial Excellence','Support and workspace for students with a startup idea.'],
+     ['Courses','Professional Development & Community Outreach','Extra training and certificates outside your degree.'],
+     ['Funding','Scholarships','See the Scholarships page under Admission on the HTU website.']].map(([k,n,p])=>`<div class="card"><span class="kick">${k}</span><b>${n}</b><p>${p}</p></div>`).join('')}`},
+ tips:{t:'Student Tips',d:'What senior students wish they had known.',h:()=>`
+  <p class="note">Sample tips, to be replaced with real tips from senior students.</p>
+  ${["Join one club in your first semester. It's the fastest way to make friends outside your class.","Don't be shy to ask at Student Services. They answer the same questions every day.","Walk around campus in your first week, before lectures get busy, so you know where everything is."].map(q=>`<div class="card"><blockquote>“${q}”</blockquote><p style="font-size:14px">Senior student</p></div>`).join('')}
+  <div class="box" id="fb"><b>Was this guide helpful?</b><div class="two"><button class="w" data-v="yes">Yes</button><button data-v="no">Not really</button></div><span style="font-size:14px">Your feedback helps us improve the next version.</span></div>`}
+};
+const EV=[{n:'HTU Career Day',p:'Meet employers and learn about jobs and training.',c:'Campus'},
+  {n:'National Sumo Robotics Contest',p:'Build a robot and compete, or come and watch.',c:'Competitions'},
+  {n:'Cultural events by Student Affairs',p:'Heritage days, national events and club activities.',c:'Campus'},
+  {n:'Club workshop',p:'Upcoming workshops from student clubs.',c:'Workshops'}];
+let evf='All';
+const view=document.getElementById('view'),top=document.getElementById('top'),home=view.innerHTML,topHome=top.innerHTML;
+const backBtn=`<a class="back" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>`;
+const strip=h=>h.replace(/<[^>]+>/g,' ').toLowerCase();
+function show(){
+  const k=location.hash.slice(1),s=S[k];
+  if(!s){top.innerHTML=topHome;view.innerHTML=home;bindSearch();return}
+  top.innerHTML=`${backBtn}<h1 style="margin-top:8px">${s.t}</h1><p>${s.d}</p>`;
+  view.innerHTML=s.h();scrollTo(0,0);top.querySelector('h1').setAttribute('tabindex','-1');top.querySelector('h1').focus({preventScroll:true});
+}
+function bindSearch(){
+  const q=document.getElementById('q');if(!q)return;
+  q.addEventListener('input',()=>{
+    const v=q.value.trim().toLowerCase();
+    if(!v){view.innerHTML=home;return}
+    const hits=Object.entries(S).flatMap(([k,s])=>{const tx=strip(s.h());return (s.t.toLowerCase().includes(v)||tx.includes(v))?[[k,s]]:[]});
+    view.innerHTML=`<h2>Results for “${v.replace(/[&<>"']/g,'')}”</h2>`+(hits.length?`<div class="list res">${hits.map(([k,s])=>`<a class="row" href="#${k}"><span><b>${s.t}</b><br><small style="color:var(--mute)">${s.d}</small></span><span aria-hidden="true">→</span></a>`).join('')}</div>`:`<p class="note">Nothing found. Try another word, or call +962 6 580 8787.</p>`);
+  });
+}
+view.addEventListener('click',e=>{
+  const f=e.target.closest('[data-f]');if(f){evf=f.dataset.f;view.innerHTML=S.events.h();return}
+  const v=e.target.closest('[data-v]');if(v){document.getElementById('fb').innerHTML=`<b>Thank you!</b><span style="font-size:14px">${v.dataset.v==='yes'?'Glad it helped.':'Please tell our team what was missing so we can fix it.'}</span>`}
+});
+addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
